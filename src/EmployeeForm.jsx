@@ -1,11 +1,8 @@
 import { useState } from 'react';
 
 function EmployeeForm() {
-    const [id, setId] = useState('');
     const [name, setName] = useState('');
     const [department, setDepartment] = useState('');
-    const [salary, setSalary] = useState('');
-    const [email, setEmail] = useState('');
 
     function handleSubmit(event) {
         event.preventDefault();

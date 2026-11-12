@@ -40,32 +40,34 @@ function App() {
         setError('');
     }
 
-    async function getEmployees() {
-        const response = await fetch('http://localhost:8080/employees', {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-
-        if(!response.ok) {
-            throw new Error('Failed to fetch employees');
-        }
-
-        const data = await response.json();
-        return data;
-    }
-
     useEffect(() => {
         if (!token) return;
 
-        getEmployees()
-            .then(data => {
+        async function fetchEmployees() {
+            setLoading(true);
+
+            try{
+                const response = await fetch('http://localhost:8080/employees', {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch employees');
+                }
+
+                const data = await response.json();
                 setEmployees(data);
                 setError('');
-            })
-            .catch(error => {
+            } catch(error) {
                 setError(error.message);
-            })
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        void fetchEmployees();
     }, [token]);
 
     return (
