@@ -1,16 +1,74 @@
-# React + Vite
+# Employee Management UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based frontend application for managing employee records through a Spring Boot REST API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User login and logout using JWT authentication.
+- View employee records.
+- Role-based access for USER and ADMIN.
+- ADMIN users can create, update, and delete employee records.
+- View individual employee details.
+- Form validation and error handling.
+- Confirmation before deleting employee records.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Application**
+- React 19
+- JavaScript
+- Fetch API
 
-## Expanding the ESLint configuration
+**Development Tools**
+- Vite
+- ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Prerequisites
+
+- Node.js and npm
+- [Employee API](https://github.com/sngby/employee-api) backend running at `http://localhost:8080`
+
+## Getting Started
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/sngby/employee-management-ui.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd employee-management-ui
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the application in your browser at:
+
+   `http://localhost:5173`
+
+Make sure the Employee API backend is running before using the application.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server. |
+| `npm run build` | Build the application for production. |
+| `npm run lint` | Check the code for potential issues. |
+| `npm run preview` | Preview the production build locally. |
+
+## Project Purpose
+
+This project was developed as part of my learning journey to practise React frontend development and integration with a Spring Boot REST API, including authentication, role-based access control, and employee management.
